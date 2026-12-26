@@ -1,0 +1,56 @@
+TRADUZIONE + NOMINATIVO
+=======================
+
+FILE (sul PC traduzione)
+  index.html   -> il pannello di chi traduce (editor, anteprima, nominativo, cronologia)
+  uscita.html  -> la finestra pulita che va sullo schermo esteso (HDMI -> Mac main)
+  Sostituiscono i due file attuali. Tienili nella stessa cartella.
+
+COSA C'È DI NUOVO
+  1) Riquadro NOMINATIVO (sotto l'anteprima):
+     scrivi il nome e premi INVIO (o "Invia nome"):
+       - la traduzione precedente sparisce
+       - compare la barra Jagriti con il nome, sempre centrato
+     Al PRIMO invio dall'editor la barra sparisce da sola e torna la traduzione.
+     "Togli nome" o "Pulisci schermo" la tolgono a mano.
+     Animazioni (a "tendina", senza dissolvenze, così la chiave chroma resta pulita):
+       - barra e nome ENTRANO insieme scorrendo da sinistra
+       - barra e nome ESCONO insieme richiudendosi verso sinistra (con "Togli nome" o al primo invio)
+       - al primo invio: prima esce il nome, poi la fascia della traduzione si apre dal centro
+       - tra una frase e l'altra il cambio resta immediato, come prima
+     VELOCITÀ ANIMAZIONE (sotto il nominativo): trascina verso "lenta" o "veloce"
+     (da 0.2 a 2.5 secondi). "Prova" la mostra solo nell'anteprima, non va in onda.
+  2) La traduzione ora esce su una FASCIA NERA dietro al testo.
+     Quando non c'è niente in onda, la finestra è tutta verde:
+     sparisce tutto, anche la fascia. Decide il traduttore.
+
+USO SUL PC TRADUZIONE (come prima)
+  Schermo in modalità "Estendi". index.html sullo schermo del traduttore,
+  "Apri finestra uscita" -> trascinala sullo schermo esteso -> clic per schermo intero.
+  In alto a destra nel pannello: "USCITA COLLEGATA" in verde = tutto ok.
+
+IMPOSTAZIONE IN OBS SUL MAC MAIN (una volta sola)
+  Lo stesso ingresso (scheda di acquisizione del PC traduzione) si usa due volte.
+  Al posto del gruppo "immagine nera + traduzione":
+
+  A) Crea una scena di appoggio "TRAD-fascia":
+     - aggiungi la scheda di acquisizione del PC traduzione
+     - Filtri: "Chiave chroma" (verde)
+               "Correzione colore": Luminosità -1.0 (tutto nero) e Opacità 55%
+     -> resta un rettangolo nero semitrasparente, solo dove c'è la fascia o la barra.
+
+  B) Crea una scena di appoggio "TRAD-testo":
+     - aggiungi la STESSA scheda (Aggiungi -> Esistente)
+     - Filtri: "Chiave chroma" (verde)
+               "Chiave colore": colore personalizzato NERO (#000000)
+     -> restano solo le scritte bianche e la barra del nome.
+     Regola la "Somiglianza" della Chiave colore: alzala finché il nero della fascia
+     sparisce, fermati prima che il blu del nome inizi a sbiadire.
+
+  C) Nella tua scena principale (sopra la telecamera) aggiungi, come "Scena":
+       TRAD-testo   (sopra)
+       TRAD-fascia  (sotto)
+     Ritaglia/posiziona entrambe allo stesso modo, come facevi col gruppo.
+
+  Risultato: testo bianco su fascia scura semitrasparente, barra del nome intatta,
+  e quando il traduttore toglie tutto non resta niente sullo schermo.
